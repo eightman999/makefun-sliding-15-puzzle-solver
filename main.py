@@ -1,18 +1,8 @@
-# Sliding 15-puzzle optimal solver.
-# IDA* with an additive pattern-database heuristic: tiles 1..15 are split
-# into three disjoint groups of five, and tables.txt holds one pattern
-# table per group (base64 of lzma-compressed bytes, one blob per line).
-# A table maps an abstract state - the board cells of the group's five
-# tiles plus the blank cell - to the exact minimum number of moves of
-# that group's tiles that brings them home, where moves of other tiles
-# cost 0. Every real move moves exactly one tile and is charged in
-# exactly one group, so the sum of the three lookups never
-# overestimates; the heuristic is that sum, raised to the Manhattan
-# distance when that is larger. During the search the heuristic is
-# maintained incrementally (only the moved tile's group is looked up
-# again) and a transposition table prunes states already reached at a
-# shallower depth. IDA* with an admissible heuristic returns the optimal
-# move count.
+# Optimal 15-puzzle solver using IDA*. The heuristic is the sum of three additive
+# pattern-database lookups, one per disjoint five-tile group; each table gives the
+# exact minimum number of that group's own tile moves needed to bring them home,
+# raised to the Manhattan distance when larger. It is maintained incrementally, so a move
+# only re-looks-up the moved tile's group, and a packed-board transposition table prunes the search.
 import base64
 import lzma
 import os
