@@ -141,6 +141,16 @@ def _search(board, pos, pdb, man, key, seen, blank, prev_blank, g, bound, next_b
     return None
 
 
+def solve_boards(numbers):
+    answers = []
+    for start in range(0, len(numbers), 16):
+        board = numbers[start:start + 16]
+        if len(board) < 16:
+            break
+        answers.append(str(solve(board)))
+    return answers
+
+
 def main():
     load_tables()
     input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
@@ -151,12 +161,7 @@ def main():
     name = names[0]
     with open(os.path.join(input_dir, name), "r") as handle:
         numbers = [int(x) for x in handle.read().split()]
-    answers = []
-    for i in range(0, len(numbers), 16):
-        board = numbers[i:i + 16]
-        if len(board) < 16:
-            break
-        answers.append(str(solve(board)))
+    answers = solve_boards(numbers)
     output_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, output_name), "w") as handle:
