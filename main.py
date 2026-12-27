@@ -2,6 +2,7 @@
 # pattern-database lookups, one per disjoint five-tile group; each table gives the
 # exact minimum number of that group's own tile moves needed to bring them home,
 # raised to the Manhattan distance when larger. It is maintained incrementally, so a move
+# The pattern tables are indexed by a rank computed from the group's five tile positions and the blank position among the remaining cells; each table is stored as one base64-encoded lzma blob per line in tables.txt, inflated once at startup.
 # only re-looks-up the moved tile's group, and a packed-board transposition table prunes the search.
 import base64
 import lzma
